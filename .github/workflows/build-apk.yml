@@ -25,7 +25,7 @@ jobs:
           mkdir -p "$SDK_DIR"
           if [ ! -d "$SDK_DIR/platform-tools" ]; then
             mkdir -p /tmp/cmdtools
-            wget -q "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip" -O /tmp/cmdtools/cmd.zip
+            curl -fsSL "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip" -o /tmp/cmdtools/cmd.zip
             unzip -q /tmp/cmdtools/cmd.zip -d /tmp/cmdtools
             mkdir -p "$SDK_DIR/cmdline-tools/latest"
             mv /tmp/cmdtools/cmdline-tools/* "$SDK_DIR/cmdline-tools/latest/"
@@ -40,8 +40,8 @@ jobs:
           set -e
           mkdir -p /tmp/godot ~/.local/share/godot/export_templates
           GODOT_VER="4.7.2-stable"
-          wget -f "https://github.com/godotengine/godot/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_linux.x86_64.zip" -O /tmp/godot/godot.zip
-          wget -f "https://github.com/godotengine/godot/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_export_templates.tpz" -O /tmp/godot/templates.tpz
+          curl -fsSL "https://github.com/godotengine/godot/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_linux.x86_64.zip" -o /tmp/godot/godot.zip
+          curl -fsSL "https://github.com/godotengine/godot/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_export_templates.tpz" -o /tmp/godot/templates.tpz
           unzip -q /tmp/godot/godot.zip -d /tmp/godot/bin
           chmod +x /tmp/godot/bin/Godot_v${GODOT_VER}_linux.x86_64
           unzip -q /tmp/godot/templates.tpz -d /tmp/godot/tmpl
