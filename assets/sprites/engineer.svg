@@ -1,0 +1,44 @@
+<svg width="150" height="150" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="suit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="helmet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="visor" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="75" cy="134" rx="40" ry="12" fill="#000000" fill-opacity="0.62"/>
+  <rect x="52" y="100" width="17" height="30" rx="6" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <rect x="81" y="100" width="17" height="30" rx="6" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <rect x="50" y="106" width="21" height="7" rx="3" fill="#475569"/>
+  <rect x="79" y="106" width="21" height="7" rx="3" fill="#475569"/>
+  <rect x="28" y="48" width="24" height="50" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+  <rect x="32" y="54" width="16" height="14" rx="3" fill="#0284c7"/>
+  <text x="40" y="64" font-family="Arial, sans-serif" font-size="6.5" font-weight="bold" fill="#ffffff" text-anchor="middle">AVT</text>
+  <circle cx="40" cy="76" r="3" fill="#22c55e"/>
+  <circle cx="40" cy="86" r="3" fill="#38bdf8"/>
+  <rect x="48" y="48" width="54" height="54" rx="12" fill="url(#suit)" stroke="#60a5fa" stroke-width="2.5"/>
+  <rect x="51" y="54" width="48" height="22" rx="5" fill="#090d16" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="75" y="69" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">AVTECH</text>
+  <rect x="50" y="81" width="50" height="5" rx="2" fill="#facc15"/>
+  <rect x="50" y="90" width="50" height="5" rx="2" fill="#facc15"/>
+  <rect x="37" y="58" width="13" height="30" rx="6" fill="#1d4ed8" stroke="#60a5fa" stroke-width="1.5"/>
+  <circle cx="43" cy="88" r="6" fill="#334155"/>
+  <circle cx="75" cy="30" r="21" fill="#fed7aa"/>
+  <path d="M52 29 C52 9, 98 9, 98 29 Z" fill="url(#helmet)" stroke="#fef08a" stroke-width="2"/>
+  <rect x="49" y="27" width="52" height="6" rx="3" fill="#b45309"/>
+  <rect x="61" y="13" width="28" height="10" rx="3" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="75" y="20.5" font-family="Arial, sans-serif" font-size="6.5" font-weight="bold" fill="#38bdf8" text-anchor="middle">AVTECH</text>
+  <rect x="59" y="33" width="34" height="9" rx="4" fill="url(#visor)" stroke="#e0f2fe" stroke-width="1.5"/>
+  <rect x="98" y="62" width="32" height="13" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="104" y="65" width="15" height="7" rx="2" fill="#0284c7"/>
+  <circle cx="132" cy="68.5" r="7" fill="#38bdf8" fill-opacity="0.45"/>
+  <circle cx="132" cy="68.5" r="4" fill="#e0f2fe"/>
+</svg>

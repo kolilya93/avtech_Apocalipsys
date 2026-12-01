@@ -1,0 +1,27 @@
+<svg width="130" height="136" viewBox="0 0 130 136" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="zSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#84cc16"/>
+      <stop offset="100%" stop-color="#3f6212"/>
+    </linearGradient>
+    <linearGradient id="zCloth" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="65" cy="122" rx="34" ry="11" fill="#000000" fill-opacity="0.62"/>
+  <rect x="46" y="88" width="14" height="28" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+  <rect x="70" y="88" width="14" height="28" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+  <polygon points="40,46 90,46 86,92 44,92" fill="url(#zCloth)" stroke="#0f172a" stroke-width="2.5"/>
+  <polygon points="43,72 87,72 85,78 45,78" fill="#ca8a04" fill-opacity="0.75"/>
+  <rect x="78" y="54" width="34" height="12" rx="5" fill="url(#zSkin)" stroke="#1a2e05" stroke-width="2"/>
+  <rect x="24" y="58" width="24" height="11" rx="5" fill="url(#zSkin)" stroke="#1a2e05" stroke-width="2"/>
+  <circle cx="65" cy="30" r="19" fill="url(#zSkin)" stroke="#1a2e05" stroke-width="2.5"/>
+  <polygon points="48,22 56,10 64,20" fill="#1e293b"/>
+  <polygon points="62,19 72,9 78,22" fill="#1e293b"/>
+  <circle cx="59" cy="30" r="3.5" fill="#fef08a"/>
+  <circle cx="59" cy="30" r="1.8" fill="#ef4444"/>
+  <circle cx="73" cy="30" r="3.5" fill="#fef08a"/>
+  <circle cx="73" cy="30" r="1.8" fill="#ef4444"/>
+  <path d="M58 40 Q66 36 74 41" fill="none" stroke="#1a2e05" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

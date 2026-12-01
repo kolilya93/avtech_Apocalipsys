@@ -1,0 +1,210 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/MainMenu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://assets/sprites/title_banner.svg" id="2_ban"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cutscene_power.svg" id="3_intro"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="SolidBg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.04, 0.08, 1.0)
+
+[node name="CenterMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 44
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 44
+
+[node name="MainVBox" type="VBoxContainer" parent="CenterMargin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="BannerRect" type="TextureRect" parent="CenterMargin/MainVBox"]
+custom_minimum_size = Vector2(620, 300)
+layout_mode = 2
+texture = ExtResource("2_ban")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="CenterMargin/MainVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "АПОКАЛИПСИС-СПАСЕНИЕ
+AVTECH"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CenterMargin/MainVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.82, 1, 1)
+theme_override_font_sizes/font_size = 17
+text = "50 уровней по районам Ташкента. Собирай технику AVT,
+обходи зомби и ямы и запускай энергоузлы!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ProgressLabel" type="Label" parent="CenterMargin/MainVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.95, 0.6, 1)
+theme_override_font_sizes/font_size = 16
+text = "50 уровней по районам Ташкента • Готов к выезду"
+horizontal_alignment = 1
+
+[node name="ButtonsBox" type="VBoxContainer" parent="CenterMargin/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ContinueBtn" type="Button" parent="CenterMargin/MainVBox/ButtonsBox"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 1, 0.55, 1)
+theme_override_font_sizes/font_size = 23
+text = "► ПРОДОЛЖИТЬ ЭКСПЕДИЦИЮ"
+
+[node name="NewGameBtn" type="Button" parent="CenterMargin/MainVBox/ButtonsBox"]
+custom_minimum_size = Vector2(0, 66)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "НОВАЯ ИГРА (1-Й УРОВЕНЬ)"
+
+[node name="GuideBtn" type="Button" parent="CenterMargin/MainVBox/ButtonsBox"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "СПРАВОЧНИК ОБОРУДОВАНИЯ AVT"
+
+[node name="VersionLabel" type="Label" parent="CenterMargin/MainVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.6, 0.75, 0.85)
+theme_override_font_sizes/font_size = 14
+text = "v11 APK Ready • 50 уровней • Зомби • AVT / AVTECH"
+horizontal_alignment = 1
+
+[node name="IntroModal" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 110.0
+offset_right = -24.0
+offset_bottom = -110.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="IntroSolidBg" type="ColorRect" parent="IntroModal"]
+layout_mode = 2
+color = Color(0.04, 0.07, 0.14, 1.0)
+
+[node name="Margin" type="MarginContainer" parent="IntroModal"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="IntroModal/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="IntroTitle" type="Label" parent="IntroModal/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 25
+text = "ПРОЛОГ: БЛЭКАУТ И ЗАРАЖЕНИЕ"
+horizontal_alignment = 1
+
+[node name="IntroArt" type="TextureRect" parent="IntroModal/Margin/VBox"]
+custom_minimum_size = Vector2(560, 240)
+layout_mode = 2
+texture = ExtResource("3_intro")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="IntroText" type="Label" parent="IntroModal/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Город погрузился в темноту, а по улицам бродят ходячие мертвецы. С одного завала падает 1 итем — обходи зомби и провалы асфальта, выгружай детали в Damas AVTECH и восстанавливай энергоузлы!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="StartMissionBtn" type="Button" parent="IntroModal/Margin/VBox"]
+custom_minimum_size = Vector2(0, 66)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 1, 0.6, 1)
+theme_override_font_sizes/font_size = 21
+text = "НАЧАТЬ ЭКСПЕДИЦИЮ ►"
+
+[node name="GuideModal" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 130.0
+offset_right = -24.0
+offset_bottom = -130.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GuideSolidBg" type="ColorRect" parent="GuideModal"]
+layout_mode = 2
+color = Color(0.04, 0.07, 0.14, 1.0)
+
+[node name="Margin" type="MarginContainer" parent="GuideModal"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="GuideModal/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="GuideTitle" type="Label" parent="GuideModal/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 23
+text = "ТЕХНИКА AVT / AVTECH"
+horizontal_alignment = 1
+
+[node name="GuideBody" type="Label" parent="GuideModal/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "• Ветка питания (ИБП AVT): батареи и ИБП дают энергоёмкость и защиту.
+• Ветка моноблоков (AVTECH AIO): увеличивает вместимость рюкзака инженера.
+• Ветка периферии (AVT GAMING): ускоряет разбор завалов и передвижение.
+• На улицах бродят зомби и открываются ямы — у фургона AVTECH безопасно."
+autowrap_mode = 2
+
+[node name="CloseGuideBtn" type="Button" parent="GuideModal/Margin/VBox"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "НАЗАД В МЕНЮ"

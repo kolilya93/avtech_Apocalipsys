@@ -1,0 +1,309 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/Main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="2_plr"]
+[ext_resource type="PackedScene" path="res://scenes/TouchJoystick.tscn" id="3_joy"]
+[ext_resource type="Script" path="res://scripts/EvacZone.gd" id="4_evac"]
+[ext_resource type="Script" path="res://scripts/MergeBoard.gd" id="5_merge"]
+[ext_resource type="Script" path="res://scripts/CityMapFloor.gd" id="6_floor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/van.svg" id="7_van"]
+[ext_resource type="Script" path="res://scripts/SlideShowOverlay.gd" id="8_slide"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cutscene_power.svg" id="9_art"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_evac"]
+size = Vector2(300, 160)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="CityMapFloor" type="Node2D" parent="."]
+script = ExtResource("6_floor")
+
+[node name="PropsContainer" type="Node2D" parent="."]
+
+[node name="EvacZone" type="Area2D" parent="."]
+position = Vector2(360, 1740)
+script = ExtResource("4_evac")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EvacZone"]
+shape = SubResource("RectangleShape2D_evac")
+
+[node name="VanSprite" type="Sprite2D" parent="EvacZone"]
+position = Vector2(0, -18)
+texture = ExtResource("7_van")
+
+[node name="ScrapContainer" type="Node2D" parent="."]
+
+[node name="Player" parent="." node_paths=PackedStringArray("joystick") instance=ExtResource("2_plr")]
+position = Vector2(360, 1520)
+joystick = NodePath("../UI/TouchJoystick")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="TouchJoystick" parent="UI" instance=ExtResource("3_joy")]
+
+[node name="HUD" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="PanelContainer" parent="UI/HUD"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 118.0
+grow_horizontal = 2
+
+[node name="VBox" type="VBoxContainer" parent="UI/HUD/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TopRow" type="HBoxContainer" parent="UI/HUD/TopBar/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BackpackLabel" type="Label" parent="UI/HUD/TopBar/VBox/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 19
+text = "Рюкзак: 0 / 12"
+
+[node name="StatsLabel" type="Label" parent="UI/HUD/TopBar/VBox/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "Инстр.: x1.00 | Скор.: 340"
+horizontal_alignment = 1
+
+[node name="BaseBtn" type="Button" parent="UI/HUD/TopBar/VBox/TopRow"]
+custom_minimum_size = Vector2(155, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "БАЗА (MERGE)"
+
+[node name="QuestHudLabel" type="Label" parent="UI/HUD/TopBar/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Ур.1 • пр. Амира Темура | Цель: AVT LI (Ур.2) [0/1]"
+horizontal_alignment = 1
+
+[node name="ToastLabel" type="Label" parent="UI/HUD"]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 132.0
+offset_right = -24.0
+offset_bottom = 182.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.95)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Уведомление"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="MenuBtn" type="Button" parent="UI/HUD"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -72.0
+offset_right = 156.0
+offset_bottom = -16.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 15
+text = "◄ МЕНЮ"
+
+[node name="RespawnBtn" type="Button" parent="UI/HUD"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -72.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 15
+text = "Пересобрать уровень"
+
+[node name="MergeBoard" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 128.0
+offset_right = -20.0
+offset_bottom = -84.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_merge")
+
+[node name="Margin" type="MarginContainer" parent="UI/MergeBoard"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="UI/MergeBoard/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="UI/MergeBoard/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="UI/MergeBoard/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "СКЛАД AVTECH (5x7)"
+
+[node name="MergeAllBtn" type="Button" parent="UI/MergeBoard/Margin/VBox/Header"]
+custom_minimum_size = Vector2(180, 46)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 1, 0.6, 1)
+theme_override_font_sizes/font_size = 15
+text = "ОБЪЕДИНИТЬ ВСЁ"
+
+[node name="CloseBtn" type="Button" parent="UI/MergeBoard/Margin/VBox/Header"]
+custom_minimum_size = Vector2(120, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "В ГОРОД"
+
+[node name="QuestPanel" type="PanelContainer" parent="UI/MergeBoard/Margin/VBox"]
+layout_mode = 2
+
+[node name="HBox" type="HBoxContainer" parent="UI/MergeBoard/Margin/VBox/QuestPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="QuestLabel" type="Label" parent="UI/MergeBoard/Margin/VBox/QuestPanel/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "Ур.1: Цель..."
+autowrap_mode = 2
+
+[node name="CompleteLevelBtn" type="Button" parent="UI/MergeBoard/Margin/VBox/QuestPanel/HBox"]
+custom_minimum_size = Vector2(195, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "ЗАВЕРШИТЬ УРОВЕНЬ!"
+
+[node name="StatusLabel" type="Label" parent="UI/MergeBoard/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Нажми на два одинаковых или жми «ОБЪЕДИНИТЬ ВСЁ»"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="UI/MergeBoard/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 5
+
+[node name="SlideShowOverlay" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 120.0
+offset_right = -20.0
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_slide")
+
+[node name="SlideSolidBg" type="ColorRect" parent="UI/SlideShowOverlay"]
+layout_mode = 2
+color = Color(0.03, 0.05, 0.11, 1.0)
+
+[node name="Margin" type="MarginContainer" parent="UI/SlideShowOverlay"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="UI/SlideShowOverlay/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="BadgeLabel" type="Label" parent="UI/SlideShowOverlay/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "УРОВЕНЬ ЗАВЕРШЁН"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ArtViewport" type="Control" parent="UI/SlideShowOverlay/Margin/VBox"]
+custom_minimum_size = Vector2(560, 240)
+layout_mode = 2
+clip_contents = true
+
+[node name="ArtRect" type="TextureRect" parent="UI/SlideShowOverlay/Margin/VBox/ArtViewport"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_art")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CaptionLabel" type="Label" parent="UI/SlideShowOverlay/Margin/VBox"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Сюжетный слайд..."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="BottomBar" type="HBoxContainer" parent="UI/SlideShowOverlay/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SkipBtn" type="Button" parent="UI/SlideShowOverlay/Margin/VBox/BottomBar"]
+custom_minimum_size = Vector2(140, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "ПРОПУСТИТЬ"
+
+[node name="CounterLabel" type="Label" parent="UI/SlideShowOverlay/Margin/VBox/BottomBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "Кадр 1 / 2"
+horizontal_alignment = 1
+
+[node name="NextBtn" type="Button" parent="UI/SlideShowOverlay/Margin/VBox/BottomBar"]
+custom_minimum_size = Vector2(220, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 1, 0.6, 1)
+theme_override_font_sizes/font_size = 17
+text = "ДАЛЕЕ ►"

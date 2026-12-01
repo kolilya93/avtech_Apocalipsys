@@ -1,0 +1,12 @@
+<svg width="560" height="240" viewBox="0 0 560 240" xmlns="http://www.w3.org/2000/svg">
+  <rect width="560" height="240" rx="16" fill="#071326" stroke="#38bdf8" stroke-width="3"/>
+  <rect x="195" y="36" width="170" height="150" rx="10" fill="#0f172a" stroke="#60a5fa" stroke-width="3"/>
+  <rect x="212" y="54" width="136" height="32" rx="4" fill="#1e3a8a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="280" y="75" font-family="Arial" font-size="14" font-weight="bold" fill="#7dd3fc" text-anchor="middle">AVT POWER GRID</text>
+  <circle cx="240" cy="112" r="6" fill="#22c55e"/>
+  <circle cx="280" cy="112" r="6" fill="#22c55e"/>
+  <circle cx="320" cy="112" r="6" fill="#38bdf8"/>
+  <path d="M195 145 L70 145 L70 185" fill="none" stroke="#38bdf8" stroke-width="4"/>
+  <path d="M365 145 L490 145 L490 185" fill="none" stroke="#38bdf8" stroke-width="4"/>
+  <text x="280" y="218" font-family="Arial" font-size="12" font-weight="bold" fill="#93c5fd" text-anchor="middle">ЛИНИЯ ПИТАНИЯ ВОССТАНОВЛЕНА</text>
+</svg>

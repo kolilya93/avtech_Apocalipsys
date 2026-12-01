@@ -1,0 +1,31 @@
+<svg width="280" height="240" viewBox="0 0 280 240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="offWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="offSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#172033"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="142" cy="222" rx="126" ry="15" fill="#000000" fill-opacity="0.65"/>
+  <polygon points="42,14 218,14 250,36 20,36" fill="#475569" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="172" y="8" width="36" height="14" rx="2" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="20" y="36" width="198" height="182" fill="url(#offWall)" stroke="#0f172a" stroke-width="2.5"/>
+  <polygon points="218,36 250,14 250,196 218,218" fill="url(#offSide)" stroke="#090d16" stroke-width="2.5"/>
+  <rect x="18" y="36" width="202" height="8" fill="#64748b"/>
+  <g stroke="#0f172a" stroke-width="2">
+    <rect x="34" y="52" width="46" height="36" rx="3" fill="#0284c7"/>
+    <rect x="96" y="52" width="46" height="36" rx="3" fill="#0c2d48"/>
+    <rect x="158" y="52" width="46" height="36" rx="3" fill="#0284c7"/>
+    <rect x="34" y="102" width="46" height="36" rx="3" fill="#0c2d48"/>
+    <rect x="96" y="102" width="46" height="36" rx="3" fill="#38bdf8"/>
+    <rect x="158" y="102" width="46" height="36" rx="3" fill="#0c2d48"/>
+    <rect x="34" y="158" width="46" height="44" rx="3" fill="#0284c7" fill-opacity="0.7"/>
+    <rect x="158" y="158" width="46" height="44" rx="3" fill="#f59e0b" fill-opacity="0.75"/>
+  </g>
+  <rect x="88" y="152" width="62" height="8" rx="2" fill="#38bdf8"/>
+  <rect x="94" y="160" width="50" height="58" fill="#090d16" stroke="#38bdf8" stroke-width="2"/>
+  <line x1="119" y1="160" x2="119" y2="218" stroke="#38bdf8" stroke-width="2"/>
+</svg>

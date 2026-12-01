@@ -1,0 +1,54 @@
+<svg width="320" height="190" viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="damasWhite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="undercarriage" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="rampGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="165" cy="168" rx="142" ry="18" fill="#000000" fill-opacity="0.65"/>
+  <polygon points="10,142 74,118 74,166 10,166" fill="url(#rampGlow)" stroke="#34d399" stroke-width="2.5" stroke-dasharray="5 3"/>
+  <text x="42" y="156" font-family="Arial" font-size="10" font-weight="bold" fill="#6ee7b7" text-anchor="middle">БАЗА</text>
+  <rect x="86" y="108" width="164" height="18" rx="5" fill="url(#undercarriage)" stroke="#475569" stroke-width="2"/>
+  <line x1="112" y1="104" x2="112" y2="136" stroke="#f97316" stroke-width="4"/>
+  <line x1="224" y1="104" x2="224" y2="136" stroke="#f97316" stroke-width="4"/>
+  <circle cx="112" cy="146" r="28" fill="#090d16" stroke="#334155" stroke-width="5"/>
+  <circle cx="112" cy="146" r="22" fill="none" stroke="#1e293b" stroke-width="4" stroke-dasharray="6 4"/>
+  <circle cx="112" cy="146" r="13" fill="#ea580c" stroke="#fdba74" stroke-width="2.5"/>
+  <circle cx="112" cy="146" r="5" fill="#0f172a"/>
+  <circle cx="224" cy="146" r="28" fill="#090d16" stroke="#334155" stroke-width="5"/>
+  <circle cx="224" cy="146" r="22" fill="none" stroke="#1e293b" stroke-width="4" stroke-dasharray="6 4"/>
+  <circle cx="224" cy="146" r="13" fill="#ea580c" stroke="#fdba74" stroke-width="2.5"/>
+  <circle cx="224" cy="146" r="5" fill="#0f172a"/>
+  <polygon points="74,28 214,28 214,112 74,112" fill="url(#damasWhite)" stroke="#0f172a" stroke-width="3"/>
+  <polygon points="214,34 258,46 264,112 214,112" fill="#e2e8f0" stroke="#0f172a" stroke-width="3"/>
+  <rect x="224" y="74" width="32" height="18" rx="4" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+  <circle cx="229" cy="83" r="4" fill="#fef08a" stroke="#0f172a" stroke-width="1.2"/>
+  <circle cx="251" cy="83" r="4" fill="#fef08a" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="240" y="86" font-family="Arial" font-size="6.5" font-weight="bold" fill="#0284c7" text-anchor="middle">AVT</text>
+  <rect x="218" y="96" width="52" height="16" rx="4" fill="#0f172a" stroke="#f97316" stroke-width="2"/>
+  <line x1="232" y1="96" x2="232" y2="112" stroke="#94a3b8" stroke-width="2.5"/>
+  <line x1="254" y1="96" x2="254" y2="112" stroke="#94a3b8" stroke-width="2.5"/>
+  <polygon points="218,40 250,50 253,70 218,70" fill="#0f294a" stroke="#0f172a" stroke-width="2"/>
+  <rect x="86" y="38" width="46" height="28" rx="4" fill="#0f294a" stroke="#0f172a" stroke-width="2"/>
+  <rect x="140" y="38" width="46" height="28" rx="4" fill="#0f294a" stroke="#0f172a" stroke-width="2"/>
+  <line x1="98" y1="38" x2="98" y2="66" stroke="#38bdf8" stroke-width="1"/>
+  <line x1="112" y1="38" x2="112" y2="66" stroke="#38bdf8" stroke-width="1"/>
+  <line x1="152" y1="38" x2="152" y2="66" stroke="#38bdf8" stroke-width="1"/>
+  <line x1="166" y1="38" x2="166" y2="66" stroke="#38bdf8" stroke-width="1"/>
+  <polygon points="76,84 132,84 122,96 76,96" fill="#ea580c"/>
+  <polygon points="76,96 118,96 110,104 76,104" fill="#0f172a"/>
+  <rect x="126" y="72" width="82" height="26" rx="5" fill="#091326" stroke="#38bdf8" stroke-width="2"/>
+  <text x="167" y="90" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#38bdf8" text-anchor="middle">AVTECH</text>
+  <rect x="92" y="18" width="108" height="10" rx="3" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+  <circle cx="112" cy="15" r="5" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+  <circle cx="182" cy="15" r="5" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+  <ellipse cx="148" cy="11" rx="14" ry="6" fill="#cbd5e1" stroke="#38bdf8" stroke-width="1.5"/>
+</svg>
