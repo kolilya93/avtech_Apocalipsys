@@ -38,14 +38,16 @@ jobs:
       - name: Install Godot 4.7.2 and Android export templates
         run: |
           set -e
-          mkdir -p /tmp/godot ~/.local/share/godot/export_templates
           GODOT_VER="4.7.2-stable"
+          TPL_DIR="$HOME/.local/share/godot/export_templates/4.7.2.stable"
+          mkdir -p /tmp/godot "$TPL_DIR"
           curl -fsSL "https://github.com/godotengine/godot/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_linux.x86_64.zip" -o /tmp/godot/godot.zip
           curl -fsSL "https://github.com/godotengine/godot/releases/download/${GODOT_VER}/Godot_v${GODOT_VER}_export_templates.tpz" -o /tmp/godot/templates.tpz
           unzip -q /tmp/godot/godot.zip -d /tmp/godot/bin
           chmod +x /tmp/godot/bin/Godot_v${GODOT_VER}_linux.x86_64
           unzip -q /tmp/godot/templates.tpz -d /tmp/godot/tmpl
-          mv /tmp/godot/tmpl/templates/* ~/.local/share/godot/export_templates/
+          find /tmp/godot/tmpl -type f -exec cp -f {} "$TPL_DIR/" \;
+          ls -lh "$TPL_DIR"/android_*.apk
           mkdir -p ~/.config/godot
           cat << 'EOF' > ~/.config/godot/editor_settings-4.7.cfg
           [gd_resource type="EditorSettings" format=3]
